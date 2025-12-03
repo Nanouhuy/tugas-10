@@ -1,0 +1,28 @@
+const int potPin = 34;  // pin ADC ESP32
+int potValue = 0;
+float voltage = 0;
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+  Serial.println("=== Pembacaan Potensiometer ESP32 ===");
+}
+
+void loop() {
+  potValue = analogRead(potPin);        // baca nilai ADC (0–4095)
+  voltage = (potValue / 4095.0) * 3.3;  // ubah ke tegangan (Volt)
+
+  // ✅ Data untuk Serial Plotter (dua nilai numerik)
+  Serial.print(potValue);
+  Serial.print(" ");
+  Serial.println(voltage);
+
+  // ✅ Data untuk Serial Monitor (realtime)
+  Serial.print("Nilai ADC = ");
+  Serial.print(potValue);
+  Serial.print(" | Tegangan = ");
+  Serial.print(voltage, 2);
+  Serial.println(" V");
+
+  delay(100);  // jeda kecil biar halus (10 data per detik)
+}
